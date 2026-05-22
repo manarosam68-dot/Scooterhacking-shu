@@ -1,0 +1,14 @@
+workflows:
+  ios-scooter-build:
+    name: Scooter App Build
+    max_build_duration: 10
+    instance_type: mac_mini_m1
+    environment:
+      ios_signing:
+        distribution_type: ad_hoc
+    scripts:
+      - name: Xcode Projekt bauen
+        script: |
+          echo "Baue die App-Datei..."
+    artifacts:
+      - build/ios/ipa/*.ipa
